@@ -23,8 +23,9 @@ die() { log "ERROR: $*" >&2; exit 1; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    # TODO 1: handle --python <PATH> (set PYTHON, consume two arguments)
-    #         and --run (set RUN_APP, consume one argument).
+#TODO 1
+        --python) PYTHON="${2:?--python needs a path}"; shift 2 ;;
+    --run)    RUN_APP="true"; shift ;;
     -h|--help) echo "usage: $0 [--python PATH] [--run]"; exit 0 ;;
     *) die "unknown option: $1" ;;
   esac
@@ -32,8 +33,9 @@ done
 
 command -v "$PYTHON" >/dev/null || die "$PYTHON not found"
 
-# TODO 2: fail with a clear message when "$PYTHON" is older than 3.12.
-#         Hint: "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
+# TODO 2
+"$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' \
+  || die "Python 3.12+ required, found: $("$PYTHON" --version 2>&1)"
 
 if [[ ! -d .venv ]]; then
   log "creating virtual environment"
@@ -45,5 +47,8 @@ pip install --quiet --upgrade pip
 pip install --quiet -r requirements.txt
 log "dependencies installed: $(pip list 2>/dev/null | wc -l) packages"
 
-# TODO 3: when RUN_APP is "true", log that the server is starting on
-#         http://127.0.0.1:5000 and exec the Flask development server.
+# TODO 3
+if [[ "$RUN_APP" == "true" ]]; then
+  log "starting the application on http://127.0.0.1:5000"
+  exec flask --app app run --debug
+fi
