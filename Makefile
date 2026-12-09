@@ -5,10 +5,9 @@ PIP := .venv/bin/pip
 # TP1, Task 7 -- the command centre of the project.
 # Recipe lines MUST start with a real TAB, never spaces.
 # TODO 4: write the `help` target. It prints every target of this file
-#         together with the text of its `##` comment. One line of grep
-#         piped into awk is enough:
-#           grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST)
-#         Check it with:  make help
+
+help:               ## list the targets of this Makefile
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
 
 install:            ## create the venv and install runtime + dev dependencies
 	test -d .venv || python3.12 -m venv .venv
