@@ -66,3 +66,13 @@ docs/reports/  your lab reports, one Markdown file per TP
 ## Licence
 
 Coursework. Not for production use.
+
+## API
+
+| Method | Path                   | Description                      |
+|--------|------------------------|----------------------------------|
+| GET    | `/health`              | status and version               |
+| GET    | `/tasks`               | list all tasks                   |
+| POST   | `/tasks`               | create a task (`{"title": ...}`) |
+| PATCH  | `/tasks/<id>/complete` | mark a task as done              |
+| DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
