@@ -45,15 +45,6 @@ curl -s -X PATCH localhost:5000/tasks/1/complete
 | `make format` | rewrite the files to the house style (from TP3) |
 | `make clean` | remove the virtual environment and the caches |
 
-## API
-
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/health` | status and version |
-| `GET` | `/tasks` | list all tasks |
-| `POST` | `/tasks` | create a task (`{"title": "..."}`) |
-| `PATCH` | `/tasks/<id>/complete` | mark a task as done |
-
 ## Layout
 
 ```
@@ -69,10 +60,12 @@ Coursework. Not for production use.
 
 ## API
 
+
 | Method | Path                   | Description                      |
 |--------|------------------------|----------------------------------|
 | GET    | `/health`              | status and version               |
-| GET    | `/tasks`               | list all tasks                   |
+| GET    | `/tasks`               | list tasks (`?done=true` or `?done=false` filters them)                    |
 | POST   | `/tasks`               | create a task (`{"title": ...}`) |
 | PATCH  | `/tasks/<id>/complete` | mark a task as done              |
 | DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
+
