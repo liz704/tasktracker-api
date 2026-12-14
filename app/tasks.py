@@ -14,9 +14,9 @@ def list_tasks():
     tasks = list(_tasks.values())
     done = request.args.get("done")
     if done is not None:
-        if done not in ("true", "false"):                      
+        if done not in ("true", "false"):
             abort(400, description="done must be 'true' or 'false'")
-        wanted = done == "true"                  
+        wanted = done == "true"
         tasks = [t for t in tasks if t["done"] is wanted]
     return jsonify(tasks)
 
