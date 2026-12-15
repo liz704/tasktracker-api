@@ -69,4 +69,3 @@ Coursework. Not for production use.
 | POST   | `/tasks`               | create a task (`{"title": ...}`) |
 | PATCH  | `/tasks/<id>/complete` | mark a task as done              |
 | DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
-
