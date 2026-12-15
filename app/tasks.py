@@ -37,7 +37,7 @@ def create_task():
 
 @bp.patch("/<int:task_id>/complete")
 def complete_task(task_id: int):
-    task = _tasks.get(task_id) or abort(404)
+    task = _get_task_or_404(task_id)
     task["done"] = True
     return jsonify(task)
 
@@ -56,9 +56,13 @@ def reset_store() -> None:
     _ids = count(1)
 
 
-@bp.get("/<int:task_id>")
-def get_task(task_id: int):
+def _get_task_or_404(task_id: int) -> dict:
     task = _tasks.get(task_id)
     if task is None:
         abort(404, description=f"task {task_id} not found")
-    return jsonify(task)
+    return task
+
+
+@bp.get("/<int:task_id>")
+def get_task(task_id: int):
+    return jsonify(_get_task_or_404(task_id))
