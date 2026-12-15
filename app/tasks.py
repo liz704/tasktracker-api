@@ -44,3 +44,10 @@ def delete_task(task_id: int):
     if _tasks.pop(task_id, None) is None:
         abort(404, description=f"task {task_id} not found")
     return "", 204
+
+
+def reset_store() -> None:
+    """Empty the store and restart ids (used by the test suite)."""
+    global _ids
+    _tasks.clear()
+    _ids = count(1)
