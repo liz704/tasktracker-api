@@ -54,3 +54,11 @@ def reset_store() -> None:
     global _ids
     _tasks.clear()
     _ids = count(1)
+
+
+@bp.get("/<int:task_id>")
+def get_task(task_id: int):
+    task = _tasks.get(task_id)
+    if task is None:
+        abort(404, description=f"task {task_id} not found")
+    return jsonify(task)
