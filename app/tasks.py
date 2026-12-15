@@ -2,9 +2,9 @@
 
 from itertools import count
 
-from app.services import ValidationError, validate_title
-
 from flask import Blueprint, abort, jsonify, request
+
+from app.services import ValidationError, validate_title
 
 bp = Blueprint("tasks", __name__, url_prefix="/tasks")
 _tasks: dict[int, dict] = {}
