@@ -65,6 +65,7 @@ Coursework. Not for production use.
 |--------|------------------------|----------------------------------|
 | GET    | `/health`              | status and version               |
 | GET    | `/tasks`               | list tasks (`?done=true` or `?done=false` filters them)                    |
+| GET    | `/tasks/<id>`          | get one task (200, or 404)       |
 | POST   | `/tasks`               | create a task (`{"title": ...}`) |
 | PATCH  | `/tasks/<id>/complete` | mark a task as done              |
 | DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
