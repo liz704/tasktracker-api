@@ -31,3 +31,12 @@ format:             ## rewrite files to the house style
 clean:              ## remove the venv and all caches
 	rm -rf .venv .pytest_cache .ruff_cache .coverage
 	find . -name __pycache__ -type d -exec rm -rf {} +
+
+.PHONY: sast audit ci
+sast:               ## security linting of the application code
+	.venv/bin/bandit -r app -ll
+
+audit:              ## known vulnerabilities in runtime dependencies
+	.venv/bin/pip-audit -r requirements.txt
+
+ci: lint test sast audit   ## everything the pipeline checks

@@ -1,3 +1,7 @@
+[![CI](https://github.com/liz704/tasktracker-api/actions/workflows/ci.yml/badge.svg)](https://github.com/liz704/tasktracker-api/actions/workflows/ci.yml)
+
+[![CI](https://github.com/liz704/tasktracker-api/actions/workflows/ci.yml/badge.svg)](https://github.com/liz704/tasktracker-api/actions/workflows/ci.yml)
+
 # TaskTracker API
 
 A small REST service that manages a to-do list. It is the running project of
