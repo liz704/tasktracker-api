@@ -10,3 +10,6 @@ build/
 *.egg-info/
 .env
 htmlcov/
+dist/
+build/
+*.egg-info/
