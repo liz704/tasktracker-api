@@ -40,3 +40,19 @@ audit:              ## known vulnerabilities in runtime dependencies
 	.venv/bin/pip-audit -r requirements.txt
 
 ci: lint test sast audit   ## everything the pipeline checks
+
+.PHONY: image up down logs
+IMAGE ?= tasktracker-api
+TAG   ?= dev
+
+image:              ## build the production image
+	docker build -t $(IMAGE):$(TAG) .
+
+up:                 ## start the stack
+	docker compose up -d --build
+
+down:               ## stop the stack
+	docker compose down
+
+logs:
+	docker compose logs -f api
