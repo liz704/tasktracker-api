@@ -1,0 +1,12 @@
+name: tasktracker
+
+services:
+  api:
+    build: .
+    image: tasktracker-api:${APP_VERSION:-dev}
+    env_file: .env
+    environment:
+      WEB_CONCURRENCY: 1   # in-memory store: one worker only (PostgreSQL later)
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
