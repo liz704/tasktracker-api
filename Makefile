@@ -13,6 +13,7 @@ install:            ## create the venv and install runtime + dev dependencies
 	test -d .venv || python3.12 -m venv .venv
 	$(PIP) install --quiet --upgrade pip
 	$(PIP) install --quiet -r requirements.txt -r requirements-dev.txt
+	$(PIP) install --quiet -e .
 
 run:                ## start the development server
 	.venv/bin/flask --app app run --debug
@@ -31,3 +32,13 @@ format:             ## rewrite files to the house style
 clean:              ## remove the venv and all caches
 	rm -rf .venv .pytest_cache .ruff_cache .coverage
 	find . -name __pycache__ -type d -exec rm -rf {} +
+
+.PHONY: build lock
+lock:               ## recompile the lock files
+	.venv/bin/pip-compile --strip-extras requirements.in
+	.venv/bin/pip-compile --strip-extras requirements-dev.in
+
+build: lint test    ## quality gates, then wheel in dist/
+	rm -rf dist build *.egg-info
+	$(PY) -m build --wheel
+	ls -l dist/
